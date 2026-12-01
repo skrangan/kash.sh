@@ -1,0 +1,52 @@
+# Kasthuri Rangan ("Kash") — kash.sh
+> After-work tech gigs built for fun as a hobby — free forever, zero ads, zero donations.
+> Domain: https://kash.sh
+> Creator: Kasthuri Rangan Sampath Kumar (people call me Kash)
+> Role: Manager, Data Science & Analytics at LatentView Analytics · Causal Inference · 3D WebGL & AI Builder
+> Location: Mountain View, CA
+> Email: saiskrangan@gmail.com
+> GitHub: https://github.com/skrangan
+> LinkedIn: https://www.linkedin.com/in/kasthuri-rangan-sampath-kumar/
+
+## About kash.sh
+kash.sh is the personal playground and hobby lab of Kasthuri Rangan (commonly known as Kash). Every app on this domain was built after work for fun, curiosity, and craft. Everything runs completely free without ads or donations — free signup on member-gated apps exists solely to thwart automated bots and keep compute resources humans-only.
+
+## After-Work Builds & Memorable Short URLs
+1. **HUKUM 2: Jailer 2 (3D Superstar Rajinikanth Action-Stealth Game)**
+   - Short URL: https://kash.sh/hukum2
+   - GitHub: https://github.com/skrangan/hukum2-the-sniper-protocol
+   - Details: 5-Act Three.js 3D action-stealth game inspired by *Jailer 2*, starring Tiger Muthuvel Pandian (custom articulated 3D Rajinikanth character) with Aruval 3-hit combos, cigar barrel blasts, Pollachi coconut-rickshaw-fireworks chain reactions, 360-degree specs flip, Narasimha & Mathew cameos, live radar, and self-hosted PostgreSQL leaderboard.
+
+2. **Stock & Options Quantitative Analyzer**
+   - Short URL: https://kash.sh/stocks
+   - GitHub: https://github.com/skrangan/stock-option-analyzer
+   - Details: Real-time equity and derivatives analysis engine in FastAPI, NumPy, and SciPy computing Black-Scholes option prices, Greeks (Delta, Gamma, Theta, Vega, Rho), and implied volatility surfaces. Protected by free humans-only kash.sh signup to block scraper bots.
+
+3. **Visual Mortgage & Amortization Engine**
+   - Short URL: https://kash.sh/mortgage
+   - GitHub: https://github.com/skrangan/mortgage-calculator
+   - Details: TypeScript & React financial simulator for 15/30-year fixed and extra-principal payoff curves, equity schedules, and interest savings.
+
+4. **Precision Interval & Tabata Timer**
+   - Short URL: https://kash.sh/timer
+   - GitHub: https://github.com/skrangan/interval-timer
+   - Details: Zero-dependency browser interval timer using Web Audio API oscillators for Tabata, HIIT, and circuit workouts.
+
+5. **Breaking Bats Cricket Club**
+   - Short URL: https://kash.sh/breaking-bats
+   - GitHub: https://github.com/skrangan/breaking-bats
+   - Details: Full-stack React + Supabase club portal, rosters, match availability, and player statistics for Bay Area cricket leagues.
+
+6. **NovaGuard: Agent Sheriff**
+   - Short URL: https://kash.sh/novaguard (redirects to GitHub repository)
+   - GitHub: https://github.com/skrangan/novaguard-agent-sheriff
+   - Details: Multi-persona AI governance control plane in FastAPI with Material Glassmorphism UI and automated compliance checks.
+
+7. **Crypto Arbitrage Empirical Feasibility**
+   - Short URL: https://kash.sh/crypto (redirects to GitHub repository)
+   - GitHub: https://github.com/skrangan/crypto-arbitrage-analysis
+   - Details: Bellman-Ford negative-cycle graph analysis proving why theoretical retail cross-exchange crypto arbitrage disappears under real orderbook slippage and gas costs.
+
+## Interactive On-Page Tools
+- **Interactive Causal Lab** (https://kash.sh/#causal-lab): Test sample size, effect size, MDE at 80% power, daily peeking inflation, and Sample Ratio Mismatch (SRM) chi-square failure detection.
+- **Interactive Shell** (https://kash.sh/#terminal): Run `bio`, `projects`, `hukum`, `why`, `robots`, `causal`, `stats`, and `contact`.

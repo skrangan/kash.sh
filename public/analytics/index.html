@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Site Usage Analytics — kash.sh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fbfbfd; color: #1d1d1f; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-black/[0.06] px-4 sm:px-8 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="/" class="px-3 py-1 rounded-full bg-[#f5f5f7] hover:bg-blue-50 text-xs font-semibold text-[#1d1d1f] border border-black/[0.08]">← kash.sh</a>
+      <h1 class="text-base sm:text-lg font-extrabold tracking-tight">kash.sh Usage Telemetry</h1>
+    </div>
+    <div id="headerControls" class="hidden items-center gap-2">
+      <button onclick="loadDashboard()" class="px-3.5 py-1.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-semibold transition">Refresh</button>
+      <button onclick="lockDashboard()" class="px-3.5 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-rose-50 text-[#1d1d1f] hover:text-rose-700 border border-black/[0.08] text-xs font-semibold transition">Lock</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-8">
+    <!-- Admin Key Gate -->
+    <section id="gatePanel" class="max-w-md mx-auto mt-12 bg-white rounded-3xl border border-black/[0.08] p-7 shadow-sm space-y-4">
+      <div>
+        <span class="text-[11px] mono font-bold uppercase tracking-widest text-[#0071e3]">Owner Access Only</span>
+        <h2 class="text-2xl font-extrabold mt-1">Unlock Site Stats</h2>
+        <p class="text-xs text-[#6e6e73] mt-1">Enter your <code class="mono bg-[#f5f5f7] px-1.5 py-0.5 rounded">ANALYTICS_ADMIN_KEY</code> to inspect traffic, registered members, stock queries, and HUKUM 2 completions.</p>
+      </div>
+      <div id="gateErr" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
+      <form onsubmit="unlockDashboard(event)" class="space-y-3">
+        <input id="adminKeyInput" type="password" required placeholder="Paste Analytics Admin Key..." class="w-full px-3.5 py-2.5 text-sm mono border border-black/[0.12] rounded-xl focus:ring-2 focus:ring-[#0071e3] focus:outline-none" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1d1d1f] hover:bg-[#0071e3] text-white text-sm font-semibold transition">Open Dashboard</button>
+      </form>
+    </section>
+
+    <!-- Dashboard Body -->
+    <section id="dashBody" class="hidden space-y-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="kpiGrid"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-black/[0.07] p-6 shadow-xs">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#6e6e73] mb-4">14-Day Traffic (Views vs Unique Visitors)</h3>
+          <div class="h-64"><canvas id="trafficChart"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-3xl border border-black/[0.07] p-6 shadow-xs">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#6e6e73] mb-4">Usage by App (30d)</h3>
+          <div id="appBreakdown" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl border border-black/[0.07] p-6 shadow-xs">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#6e6e73] mb-3">Top Stock Symbols Queried</h3>
+          <div id="topTickers" class="space-y-2 text-xs mono"></div>
+        </div>
+        <div class="bg-white rounded-3xl border border-black/[0.07] p-6 shadow-xs">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#6e6e73] mb-3">Top Paths</h3>
+          <div id="topPaths" class="space-y-2 text-xs mono"></div>
+        </div>
+        <div class="bg-white rounded-3xl border border-black/[0.07] p-6 shadow-xs">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#6e6e73] mb-3">Top External Referrers</h3>
+          <div id="topReferrers" class="space-y-2 text-xs mono"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-black/[0.07] p-6 shadow-xs overflow-x-auto">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-[#6e6e73] mb-4">Pending Password Reset Requests (15m Expiry)</h3>
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-black/[0.08] text-[#6e6e73] uppercase mono">
+              <th class="py-2 pr-4">Email</th>
+              <th class="py-2 pr-4">User</th>
+              <th class="py-2 pr-4">6-Digit Code</th>
+              <th class="py-2 pr-4">Attempts</th>
+              <th class="py-2 pr-4">Expires At</th>
+            </tr>
+          </thead>
+          <tbody id="resetsTable" class="divide-y divide-black/[0.05]"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-black/[0.07] p-6 shadow-xs overflow-x-auto">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-[#6e6e73] mb-4">Recent Registered Users (HUKUM 2, Stocks, Mortgage, Timer)</h3>
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-black/[0.08] text-[#6e6e73] uppercase mono">
+              <th class="py-2 pr-4">Name</th>
+              <th class="py-2 pr-4">Email</th>
+              <th class="py-2 pr-4">HUKUM 2 Aura</th>
+              <th class="py-2 pr-4">Act Unlocked</th>
+              <th class="py-2 pr-4">Last Active</th>
+            </tr>
+          </thead>
+          <tbody id="usersTable" class="divide-y divide-black/[0.05]"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY_STORAGE = 'kash_analytics_admin_key';
+    let chartInst = null;
+
+    function getAdminKey() {
+      return sessionStorage.getItem(KEY_STORAGE) || '';
+    }
+
+    function lockDashboard() {
+      sessionStorage.removeItem(KEY_STORAGE);
+      document.getElementById('dashBody').classList.add('hidden');
+      document.getElementById('headerControls').classList.add('hidden');
+      document.getElementById('gatePanel').classList.remove('hidden');
+    }
+
+    async function unlockDashboard(e) {
+      e.preventDefault();
+      const key = document.getElementById('adminKeyInput').value.trim();
+      sessionStorage.setItem(KEY_STORAGE, key);
+      await loadDashboard();
+    }
+
+    async function loadDashboard() {
+      const key = getAdminKey();
+      const errBox = document.getElementById('gateErr');
+      errBox.classList.add('hidden');
+      if (!key) return;
+
+      try {
+        const res = await fetch('/api/analytics/summary', { headers: { 'x-admin-key': key } });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || `Unauthorized (${res.status})`);
+        }
+        const data = await res.json();
+        document.getElementById('gatePanel').classList.add('hidden');
+        document.getElementById('dashBody').classList.remove('hidden');
+        document.getElementById('headerControls').classList.remove('hidden');
+        document.getElementById('headerControls').classList.add('flex');
+        renderSummary(data);
+      } catch (err) {
+        sessionStorage.removeItem(KEY_STORAGE);
+        document.getElementById('dashBody').classList.add('hidden');
+        document.getElementById('headerControls').classList.add('hidden');
+        document.getElementById('gatePanel').classList.remove('hidden');
+        errBox.innerText = err.message;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function kpiCard(label, val, sub) {
+      return `<div class="bg-white rounded-2xl border border-black/[0.07] p-5 shadow-xs">
+        <div class="text-[11px] mono uppercase tracking-wider text-[#6e6e73]">${label}</div>
+        <div class="text-2xl sm:text-3xl font-extrabold mt-1">${Number(val || 0).toLocaleString()}</div>
+        <div class="text-[11px] text-[#86868b] mt-1">${sub}</div>
+      </div>`;
+    }
+
+    function renderSummary(data) {
+      const ov = data.overview || {};
+      document.getElementById('kpiGrid').innerHTML = [
+        kpiCard('Page Views (7d)', ov.pageViews7d, `24h: ${ov.pageViews24h} · 30d: ${ov.pageViews30d}`),
+        kpiCard('Unique Visitors (7d)', ov.uniqueVisitors7d, `24h: ${ov.uniqueVisitors24h} · 30d: ${ov.uniqueVisitors30d}`),
+        kpiCard('Registered Users', ov.registeredUsers, `New in last 7d: +${ov.newUsers7d}`),
+        kpiCard('Stocks & Game (7d)', `${ov.stockQueries7d} / ${ov.gameClears7d}`, `Option sims: ${ov.optionAnalyses7d}`)
+      ].join('');
+
+      const series = data.dailySeries || [];
+      const ctx = document.getElementById('trafficChart').getContext('2d');
+      if (chartInst) chartInst.destroy();
+      chartInst = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: series.map(d => d.day),
+          datasets: [
+            { label: 'Page Views', data: series.map(d => d.page_views), borderColor: '#0071e3', backgroundColor: 'rgba(0,113,227,0.08)', fill: true, tension: 0.25 },
+            { label: 'Unique Visitors', data: series.map(d => d.unique_visitors), borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.08)', fill: true, tension: 0.25 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      document.getElementById('appBreakdown').innerHTML = (data.byApp || []).length
+        ? data.byApp.map(a => `<div class="flex items-center justify-between p-3 rounded-xl bg-[#f5f5f7]">
+            <div><span class="font-bold">${a.app}</span><span class="block text-[11px] text-[#6e6e73]">${a.unique_visitors} unique visitors</span></div>
+            <div class="text-right mono text-xs"><div class="font-bold">${a.page_views} views</div><div class="text-[#6e6e73]">${a.total_events} events</div></div>
+          </div>`).join('')
+        : '<p class="text-xs text-[#86868b]">No events recorded yet.</p>';
+
+      document.getElementById('topTickers').innerHTML = (data.topTickers || []).length
+        ? data.topTickers.map(t => `<div class="flex justify-between py-1 border-b border-black/[0.05]"><span class="font-bold">${t.symbol}</span><span>${t.queries}</span></div>`).join('')
+        : '<p class="text-[#86868b]">No stock queries yet.</p>';
+
+      document.getElementById('topPaths').innerHTML = (data.topPaths || []).length
+        ? data.topPaths.map(p => `<div class="flex justify-between py-1 border-b border-black/[0.05]"><span class="truncate pr-2">${p.path}</span><span>${p.views}</span></div>`).join('')
+        : '<p class="text-[#86868b]">No page views yet.</p>';
+
+      document.getElementById('topReferrers').innerHTML = (data.topReferrers || []).length
+        ? data.topReferrers.map(r => `<div class="flex justify-between py-1 border-b border-black/[0.05]"><span class="truncate pr-2">${r.referrer}</span><span>${r.visits}</span></div>`).join('')
+        : '<p class="text-[#86868b]">Direct traffic only so far.</p>';
+
+      document.getElementById('resetsTable').innerHTML = (data.pendingResets || []).length
+        ? data.pendingResets.map(r => `<tr>
+            <td class="py-2.5 pr-4 mono">${r.email}</td>
+            <td class="py-2.5 pr-4 font-semibold">${r.display_name || '-'}</td>
+            <td class="py-2.5 pr-4 mono font-bold text-[#0071e3]">${r.code_preview || 'Sent via SMTP'}</td>
+            <td class="py-2.5 pr-4 mono">${r.attempts || 0}/5</td>
+            <td class="py-2.5 pr-4 text-[#6e6e73]">${r.expires_at ? new Date(r.expires_at).toLocaleString() : '-'}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="5" class="py-4 text-center text-[#86868b]">No active password reset requests.</td></tr>';
+
+      document.getElementById('usersTable').innerHTML = (data.recentUsers || []).length
+        ? data.recentUsers.map(u => `<tr>
+            <td class="py-2.5 pr-4 font-semibold">${u.display_name}</td>
+            <td class="py-2.5 pr-4 mono">${u.email}</td>
+            <td class="py-2.5 pr-4 mono text-[#0071e3] font-bold">${Number(u.total_aura_score || 0).toLocaleString()}</td>
+            <td class="py-2.5 pr-4 mono">Act ${u.highest_level_unlocked || 1}</td>
+            <td class="py-2.5 pr-4 text-[#6e6e73]">${u.last_login_at ? new Date(u.last_login_at).toLocaleString() : '-'}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="5" class="py-4 text-center text-[#86868b]">No registered users yet.</td></tr>';
+    }
+
+    if (getAdminKey()) loadDashboard();
+  </script>
+</body>
+</html>
