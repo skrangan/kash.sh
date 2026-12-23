@@ -238,6 +238,39 @@ export const ProjectShowcase: React.FC = () => {
           </div>
         )}
 
+        {/* Compact MCP & AI Agent Access Callout */}
+        <div className="mb-10 rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white border border-slate-700/80 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-cyan-300 font-semibold">
+              <Bot className="w-3.5 h-3.5" />
+              <span>AI Agent Ready · Streamable HTTP MCP + REST API v1</span>
+            </div>
+            <h3 className="text-lg sm:text-xl font-bold tracking-tight">
+              Let your AI agent run Stock &amp; Options analysis directly.
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+              Connect Claude, ChatGPT, Gemini, or Muse to <code className="font-mono text-cyan-300 bg-white/10 px-1.5 py-0.5 rounded">https://kash.sh/mcp</code> for live verdicts, earnings reactions, Path A Greeks/GEX, and options simulations. Free humans-only API keys available inside Stock Analyzer.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a
+              href="/stocks/"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition"
+            >
+              <span>Get Free API / MCP Key</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="/api/v1/openapi.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition"
+            >
+              <span>OpenAPI 3.1</span>
+            </a>
+          </div>
+        </div>
+
         {/* Category Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
           {categories.map((cat) => {

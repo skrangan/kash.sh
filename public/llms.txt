@@ -17,10 +17,13 @@ kash.sh is the personal playground and hobby lab of Kasthuri Rangan (commonly kn
    - GitHub: https://github.com/skrangan/hukum2-the-sniper-protocol
    - Details: 5-Act Three.js 3D action-stealth game inspired by *Jailer 2*, starring Tiger Muthuvel Pandian (custom articulated 3D Rajinikanth character) with Aruval 3-hit combos, cigar barrel blasts, Pollachi coconut-rickshaw-fireworks chain reactions, 360-degree specs flip, Narasimha & Mathew cameos, live radar, and self-hosted PostgreSQL leaderboard.
 
-2. **Stock & Options Quantitative Analyzer**
+2. **Stock & Options Quantitative Analyzer + REST API v1 + MCP Server**
    - Short URL: https://kash.sh/stocks
+   - MCP Endpoint (Streamable HTTP): https://kash.sh/mcp
+   - REST API v1 OpenAPI 3.1 Spec: https://kash.sh/api/v1/openapi.json
    - GitHub: https://github.com/skrangan/stock-option-analyzer
-   - Details: Real-time equity and derivatives analysis engine in FastAPI, NumPy, and SciPy computing Black-Scholes option prices, Greeks (Delta, Gamma, Theta, Vega, Rho), and implied volatility surfaces. Protected by free humans-only kash.sh signup to block scraper bots.
+   - Details: Real-time equity and derivatives analysis engine in FastAPI, NumPy, and SciPy computing 2-week outlook verdicts, earnings reactions, Path A chain analytics (ATM Greeks, Chain IV, Expected Move, Max Pain, Put/Call Ratio, Dealer GEX), and 1-contract options simulations. AI agents (Claude, ChatGPT, Gemini, Muse) can connect natively via MCP or REST API using a free member key generated inside https://kash.sh/stocks/.
+   - MCP Tools: `analyze_stock`, `stock_outlook`, `stock_earnings`, `options_expirations`, `options_summary`, `simulate_option`, `watchlist_scan`.
 
 3. **Visual Mortgage & Amortization Engine**
    - Short URL: https://kash.sh/mortgage

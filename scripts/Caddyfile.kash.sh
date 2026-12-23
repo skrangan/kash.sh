@@ -26,6 +26,14 @@ kash.sh {
         reverse_proxy 127.0.0.1:5001
     }
 
+    handle /api/v1/* {
+        reverse_proxy 127.0.0.1:8001
+    }
+
+    handle /mcp* {
+        reverse_proxy 127.0.0.1:8001
+    }
+
     handle /api/analytics/* {
         reverse_proxy 127.0.0.1:5001
     }

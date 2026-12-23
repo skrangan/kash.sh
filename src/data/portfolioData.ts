@@ -104,21 +104,21 @@ export const PORTFOLIO_DATA = {
     {
       id: "stock-options",
       title: "Stock & Options Quantitative Analyzer",
-      subtitle: "Asynchronous High-Performance Derivatives Engine",
+      subtitle: "Derivatives Engine · REST API v1 · MCP Server",
       category: "Quant & Finance",
-      tagline: "Real-time option evaluation engine with Black-Scholes pricing, Greeks calculation, and IV surface exploration.",
-      description: "A mathematical finance engine built on FastAPI, NumPy, Pandas, and SciPy. Pulls real-time market data to compute Greeks (Delta, Gamma, Theta, Vega, Rho), historical volatility surfaces, and multi-leg option contract profitability.",
-      tags: ["FastAPI", "NumPy", "SciPy", "Pandas", "yfinance", "Options Math", "Black-Scholes"],
-      metrics: "Real-time Greeks · Volatility Surface · Hosted on kash.sh",
+      tagline: "Real-time Black-Scholes Greeks, Max Pain, Expected Move, Dealer GEX — plus REST API & MCP for AI agents.",
+      description: "A mathematical finance engine built on FastAPI, NumPy, Pandas, and SciPy. Computes ATM Greeks (Delta, Gamma, Theta, Vega, Rho), Max Pain, Expected Move, Dealer GEX, 2-week outlook verdicts, and option P&L simulations — accessible in the browser or directly by AI agents via MCP (kash.sh/mcp) and OpenAPI 3.1 REST (/api/v1).",
+      tags: ["FastAPI", "MCP Server", "OpenAPI 3.1", "Black-Scholes", "GEX", "Options Math"],
+      metrics: "Path A Greeks & GEX · MCP @ kash.sh/mcp · Free Key for Members",
       shortUrl: "kash.sh/stocks",
       featured: true,
-      badge: "Quant Engine",
+      badge: "MCP + API",
       demoUrl: "/stocks/",
       githubUrl: "https://github.com/skrangan/stock-option-analyzer",
       highlights: [
-        "Implemented vectorized Black-Scholes pricing and analytical Greeks calculations across full option chains.",
-        "Built asynchronous REST endpoints fetching live underlying market quotes and implied volatility spreads.",
-        "Designed interactive payoff heatmaps and risk-reward profile visualizers for retail option traders."
+        "Path A chain analytics: ATM Greeks, Chain IV, Expected Move, Max Pain, Put/Call Ratio, and Dealer GEX.",
+        "Connect your AI agent (Claude, ChatGPT, Gemini, Muse) natively via Streamable HTTP MCP at https://kash.sh/mcp.",
+        "Token-authenticated REST API v1 (/api/v1) with OpenAPI 3.1 contract, SWR freshness metadata, and batch watchlist scans."
       ]
     },
     {

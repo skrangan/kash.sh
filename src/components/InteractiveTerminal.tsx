@@ -66,6 +66,7 @@ export const InteractiveTerminal: React.FC = () => {
               <div><span className="text-brand-600 font-bold">why</span> - Why these hobby gigs exist</div>
               <div><span className="text-brand-600 font-bold">robots</span> - Why there is a free human-only gate</div>
               <div><span className="text-brand-600 font-bold">stats</span> - Verified quantitative metrics</div>
+              <div><span className="text-brand-600 font-bold">mcp</span> - Connect your AI agent (MCP + REST API)</div>
               <div><span className="text-brand-600 font-bold">hukum</span> - 3D Rajinikanth Jailer 2 game</div>
               <div><span className="text-brand-600 font-bold">causal</span> - A/B testing &amp; causal manifesto</div>
               <div><span className="text-brand-600 font-bold">skills</span> - Full technical &amp; analytics stack</div>
@@ -140,6 +141,19 @@ export const InteractiveTerminal: React.FC = () => {
           <div className="space-y-1.5 text-xs sm:text-sm text-[#424245] leading-relaxed font-sans">
             <p className="font-bold text-[#1d1d1f]">🤖 Why does signup exist if there are no ads or payments?</p>
             <p>Purely to thwart automated scrapers and keep the live compute (yfinance options math, PostgreSQL saves, calculators) reserved for real humans. Zero spam, zero monetization, zero donation nag boxes.</p>
+          </div>
+        );
+        break;
+
+      case 'mcp':
+      case 'api':
+        outputNode = (
+          <div className="space-y-2 text-xs font-mono bg-slate-900 text-slate-100 p-3.5 rounded-xl border border-slate-700">
+            <p className="font-bold text-cyan-300 text-sm">🤖 kash.sh Stock Analyzer — MCP &amp; REST API v1</p>
+            <p>• MCP Endpoint: <span className="text-emerald-300">https://kash.sh/mcp</span> (Streamable HTTP, Bearer kash_live_...)</p>
+            <p>• OpenAPI 3.1: <a href="/api/v1/openapi.json" target="_blank" rel="noreferrer" className="text-cyan-300 underline">https://kash.sh/api/v1/openapi.json</a></p>
+            <p>• Tools: analyze_stock, stock_outlook, stock_earnings, options_expirations, options_summary, simulate_option, watchlist_scan</p>
+            <p>• Issue a free key inside <a href="/stocks/" className="text-amber-300 underline">https://kash.sh/stocks/</a> → <b>API &amp; MCP</b>.</p>
           </div>
         );
         break;
@@ -345,7 +359,7 @@ export const InteractiveTerminal: React.FC = () => {
         {/* Quick Command Pills for Tap / Mobile */}
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
           <span className="text-xs text-[#86868b] font-mono">Quick tap:</span>
-          {['bio', 'projects', 'why', 'robots', 'hukum', 'causal', 'stats', 'rajini', 'contact', 'clear'].map((cmd) => (
+          {['bio', 'mcp', 'projects', 'why', 'robots', 'hukum', 'causal', 'stats', 'contact', 'clear'].map((cmd) => (
             <button
               key={cmd}
               onClick={() => handleCommand(cmd)}
