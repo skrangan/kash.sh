@@ -1,0 +1,63 @@
+name: Deploy kash.sh
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-kash-sh
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies & build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Package artifacts
+        run: |
+          mkdir -p /tmp/stage/root
+          cp -R dist/. /tmp/stage/root/
+          cp scripts/Caddyfile.kash.sh /tmp/stage/Caddyfile
+          tar -C /tmp/stage -czf /tmp/kash_sh_deploy.tar.gz .
+
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.VM_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.VM_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Upload & deploy to kash-sh-vm
+        run: |
+          scp -o StrictHostKeyChecking=yes /tmp/kash_sh_deploy.tar.gz "${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}:/tmp/kash_sh_deploy.tar.gz"
+          ssh -o StrictHostKeyChecking=yes "${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}" 'set -e
+            rm -rf /tmp/kash_sh_extract && mkdir -p /tmp/kash_sh_extract
+            tar -xzf /tmp/kash_sh_deploy.tar.gz -C /tmp/kash_sh_extract
+            find /var/www/kash.sh -maxdepth 2 -name "._*" -delete
+            rm -rf /var/www/kash.sh/assets
+            cp -R /tmp/kash_sh_extract/root/. /var/www/kash.sh/
+            sudo cp /tmp/kash_sh_extract/Caddyfile /etc/caddy/Caddyfile
+            sudo caddy validate --config /etc/caddy/Caddyfile
+            sudo systemctl reload caddy
+            rm -rf /tmp/kash_sh_extract /tmp/kash_sh_deploy.tar.gz
+            systemctl is-active caddy'
+
+      - name: Verify live site
+        run: |
+          curl -fsS https://kash.sh/ | grep -q 'application/ld+json'
+          curl -fsS https://kash.sh/llms.txt | grep -q 'https://kash.sh/mcp'
+          echo "LIVE_VERIFY_OK"
