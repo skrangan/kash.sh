@@ -89,6 +89,20 @@
     }
     .kash-auth-submit:hover { background: #1d4ed8; }
     .kash-auth-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .kash-auth-optin {
+      margin: 0 0 12px; padding: 10px 12px; border-radius: 11px;
+      background: #f8fafc; border: 1px solid #e2e8f0;
+    }
+    .kash-auth-optin-label {
+      display: flex; align-items: flex-start; gap: 8px; cursor: pointer;
+      font-size: 12px; font-weight: 600; color: #0f172a; line-height: 1.4;
+    }
+    .kash-auth-optin-label input[type="checkbox"] {
+      margin-top: 2px; width: 15px; height: 15px; accent-color: #2563eb; cursor: pointer; flex-shrink: 0;
+    }
+    .kash-auth-privacy {
+      margin: 5px 0 0 23px; font-size: 11px; line-height: 1.45; color: #64748b;
+    }
     .kash-hidden { display: none !important; }
   `;
 
@@ -152,6 +166,15 @@
             </div>
             <input data-kash-pass type="password" required minlength="4" placeholder="••••••••" class="kash-auth-input" />
           </div>
+          <div class="kash-auth-optin kash-hidden" data-kash-optin-row>
+            <label class="kash-auth-optin-label">
+              <input data-kash-optin type="checkbox" />
+              <span>Email me about new games and new levels</span>
+            </label>
+            <p class="kash-auth-privacy">
+              Optional. Emails are only for new game and level announcements, never sold or shared, and you can unsubscribe anytime via the link in every email.
+            </p>
+          </div>
           <div class="kash-hidden" data-kash-reset-row>
             <div class="kash-auth-field">
               <label class="kash-auth-label" style="margin-bottom:4px;">6-Digit Reset Code</label>
@@ -181,6 +204,8 @@
     const emailInput = overlay.querySelector('[data-kash-email]');
     const passRow = overlay.querySelector('[data-kash-pass-row]');
     const passInput = overlay.querySelector('[data-kash-pass]');
+    const optInRow = overlay.querySelector('[data-kash-optin-row]');
+    const optInCheckbox = overlay.querySelector('[data-kash-optin]');
     const resetRow = overlay.querySelector('[data-kash-reset-row]');
     const codeInput = overlay.querySelector('[data-kash-code]');
     const newPassInput = overlay.querySelector('[data-kash-newpass]');
@@ -206,6 +231,10 @@
       regTabBtn.classList.toggle('active', mode === 'register');
 
       nameRow.classList.toggle('kash-hidden', mode !== 'register');
+      optInRow.classList.toggle('kash-hidden', mode !== 'register');
+      if (mode !== 'register') {
+        optInCheckbox.checked = false;
+      }
       passRow.classList.toggle('kash-hidden', mode === 'forgot_request' || mode === 'forgot_verify');
       passInput.required = mode === 'login' || mode === 'register';
       resetRow.classList.toggle('kash-hidden', mode !== 'forgot_verify');
@@ -283,7 +312,14 @@
 
         const endpoint = mode === 'register' ? '/api/auth/register' : '/api/auth/login';
         const payload = mode === 'register'
-          ? { email, password, displayName, sourceApp: appName }
+          ? {
+              email,
+              password,
+              displayName,
+              sourceApp: appName,
+              outreachConsent: Boolean(optInCheckbox.checked),
+              outreachSource: appName + '_signup'
+            }
           : { email, password, sourceApp: appName };
 
         const res = await fetch(endpoint, {
@@ -293,6 +329,7 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Authentication failed');
+        optInCheckbox.checked = false;
         localStorage.setItem(TOKEN_KEY, data.token);
         unlock(data.profile);
       } catch (err) {

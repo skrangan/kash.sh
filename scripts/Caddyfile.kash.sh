@@ -38,6 +38,10 @@ kash.sh {
         reverse_proxy 127.0.0.1:5001
     }
 
+    handle /api/outreach/* {
+        reverse_proxy 127.0.0.1:5001
+    }
+
     handle /api/leaderboard* {
         reverse_proxy 127.0.0.1:5001
     }
